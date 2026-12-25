@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+  <title>Ruta 84 — Mini Estación</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main id="gameShell">
+    <canvas id="game" aria-label="Juego de estación de servicio"></canvas>
+
+    <section class="hud" aria-label="Estado del juego">
+      <div class="brand">
+        <div class="logo"><span>84</span></div>
+        <div><small>ESTACIÓN</small><strong>RUTA 84</strong></div>
+      </div>
+      <div class="dayInfo"><strong id="dayName">LUN 1</strong><span id="clock">08:00</span></div>
+      <div class="money"><span>$</span><strong id="money">0</strong></div>
+    </section>
+
+    <aside class="quest" id="quest">
+      <span class="questTag">META DEL DÍA</span>
+      <strong id="questTitle">Atender 3 vehículos</strong>
+      <div class="progress"><i id="questProgress"></i></div>
+      <small id="questCount">0 / 3</small>
+    </aside>
+
+    <section class="inventory" aria-label="Inventario">
+      <button class="slot selected" data-slot="0" title="Llave"><span class="item wrench">🔧</span><b>1</b></button>
+      <button class="slot" data-slot="1" title="Limpia parabrisas"><span class="item">🧽</span><b>3</b></button>
+      <button class="slot" data-slot="2" title="Café"><span class="item">☕</span><b>2</b></button>
+      <button class="slot" data-slot="3" title="Vacío"><b></b></button>
+    </section>
+
+    <div class="toast" id="toast"></div>
+
+    <section class="dialog" id="dialog" hidden>
+      <div class="portrait" id="portrait">🚗</div>
+      <div class="dialogText">
+        <small id="speaker">CONDUCTOR</small>
+        <p id="dialogText">¡Necesito cargar combustible!</p>
+      </div>
+      <button id="dialogAction">Servir</button>
+    </section>
+
+    <section class="controls" aria-label="Controles táctiles">
+      <div class="dpad">
+        <button data-key="ArrowUp" aria-label="Arriba">▲</button>
+        <button data-key="ArrowLeft" aria-label="Izquierda">◀</button>
+        <button data-key="ArrowDown" aria-label="Abajo">▼</button>
+        <button data-key="ArrowRight" aria-label="Derecha">▶</button>
+      </div>
+      <button class="action" id="actionBtn" aria-label="Interactuar">A</button>
+    </section>
+
+    <section class="startScreen" id="startScreen">
+      <div class="sun"></div>
+      <div class="startCard">
+        <span class="eyebrow">BIENVENIDO A</span>
+        <h1>RUTA <em>84</em></h1>
+        <p>Tu propia parada en el desierto</p>
+        <button id="startBtn"><span>ABRIR ESTACIÓN</span><b>▶</b></button>
+        <small>WASD / flechas para mover · E para interactuar</small>
+      </div>
+    </section>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
