@@ -1,8 +1,8 @@
 @import url('https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=DM+Mono:wght@500;700&family=Nunito:wght@700;800;900&display=swap');
 
-:root { --cream:#f5edc9; --ink:#26362f; --orange:#ef7042; --mint:#78a68a; --yellow:#f4c95d; }
+:root { --cream:#d6d0b2; --ink:#202720; --orange:#a85a43; --mint:#667b69; --yellow:#b89b57; }
 * { box-sizing:border-box; }
-html, body { width:100%; height:100%; margin:0; overflow:hidden; background:#8dc1a0; font-family:'Nunito',sans-serif; }
+html, body { width:100%; height:100%; margin:0; overflow:hidden; background:#667b69; font-family:'Nunito',sans-serif; }
 button { font:inherit; }
 #gameShell { position:relative; width:100%; height:100%; min-height:480px; overflow:hidden; }
 #game { display:block; width:100%; height:100%; image-rendering:auto; }

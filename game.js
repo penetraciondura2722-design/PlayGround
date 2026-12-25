@@ -5,6 +5,8 @@ const $ = id => document.getElementById(id);
 let W=0,H=0,scale=1,started=false,paused=false;
 let money=0,served=0,day=1,minute=480;
 const upgrades={pump:false,shop:false,lights:false};
+const story={suspect:'',clues:0,cashGap:0,competitor:38,rank:1,chapter:1};
+const carWorld={x:500,y:540,angle:Math.PI/2,speed:0,inCar:false};
 const player={x:500,y:430,w:30,h:38,dir:'down',step:0,anim:0};
 const keys={};
 const stations=[{x:330,y:290},{x:520,y:290},{x:710,y:290}];
@@ -84,9 +86,12 @@ function draw(){
   // fence left
   for(let x=-220;x<105;x+=55){rect(x,100,5,85,'#b4a96f');}line(-220,125,105,125,'#a99f69',4);line(-220,158,105,158,'#a99f69',4);
 
+  // coche del jugador
+  if(!carWorld.inCar) drawRoadCar(carWorld.x,carWorld.y,'#596458',false); 
+  else drawRoadCar(carWorld.x,carWorld.y,'#596458',true);
   // cars
   cars.forEach(c=>drawCar(c));
-  drawPlayer();
+  if(!carWorld.inCar) drawPlayer();
   ctx.restore();
 }
 
@@ -98,6 +103,13 @@ function drawCar(c){
   rect(-38,-12,76,22,c.color);rect(-42,-4,84,12,c.color);
   roundRect(-36,20,18,12,5,'#26382f');roundRect(18,20,18,12,5,'#26382f');
   rect(-46,-16,8,16,'#f0c45d');rect(38,-16,8,16,'#f0c45d');
+  ctx.restore();
+}
+
+function drawRoadCar(x,y,color,active){
+  ctx.save();ctx.translate(x,y);ctx.rotate(carWorld.angle);
+  roundRect(-27,-15,54,30,8,color);roundRect(-10,-12,20,24,4,'#324037');
+  roundRect(-33,-13,7,10,2,'#d4bd79');roundRect(-33,3,7,10,2,'#d4bd79');
   ctx.restore();
 }
 
@@ -123,6 +135,17 @@ function update(dt){
   let dy=(keys.ArrowDown||keys.s?1:0)-(keys.ArrowUp||keys.w?1:0);
   if(dx||dy){ const len=Math.hypot(dx,dy);dx/=len;dy/=len;player.x+=dx*170*dt;player.y+=dy*170*dt;player.anim+=dt*10;if(dx>0)player.dir='right';if(dx<0)player.dir='left';if(dy>0)player.dir='down';if(dy<0)player.dir='up'; }
   player.x=Math.max(-20,Math.min(1060,player.x));player.y=Math.max(100,Math.min(650,player.y));
+  // conducción lenta y top-down: entrar/salir con E
+  if(carWorld.inCar){
+    const accel=(keys.ArrowUp||keys.w?1:0)-(keys.ArrowDown||keys.s?1:0);
+    const steer=(keys.ArrowRight||keys.d?1:0)-(keys.ArrowLeft||keys.a?1:0);
+    carWorld.speed+=accel*38*dt;carWorld.speed*=Math.pow(.985,dt*60);
+    carWorld.speed=Math.max(-55,Math.min(95,carWorld.speed));
+    if(Math.abs(carWorld.speed)>3)carWorld.angle+=steer*1.7*dt*(carWorld.speed/70);
+    carWorld.x+=Math.cos(carWorld.angle)*carWorld.speed*dt;
+    carWorld.y+=Math.sin(carWorld.angle)*carWorld.speed*dt;
+    carWorld.x=Math.max(-350,Math.min(1450,carWorld.x));carWorld.y=Math.max(-150,Math.min(850,carWorld.y));
+  }
   minute+=dt*5; if(minute>=1080){minute=480;day++; toast('Cae la noche — nuevo turno');}
   cars.forEach(c=>{if(c.state==='arriving'){c.y+=35*dt;if(c.y>=c.targetY)c.state='waiting';}});
 }
@@ -138,6 +161,8 @@ function interact(){
   if(!started||paused)return;
   let nearest=null,dist=999;
   cars.forEach(c=>{const d=Math.hypot(player.x-c.x,player.y-c.y);if(d<dist){dist=d;nearest=c}});
+  if(carWorld.inCar){carWorld.inCar=false;player.x=carWorld.x;player.y=carWorld.y+35;toast('Bajaste del vehículo');return}
+  if(Math.hypot(player.x-carWorld.x,player.y-carWorld.y)<55&&!carWorld.inCar){carWorld.inCar=true;toast('Conduciendo');return}
   if(nearest&&dist<95){ openDialog(nearest); return; }
   // shop interaction
   if(Math.hypot(player.x-155,player.y-315)<70){toast('Tienda cerrada — vuelve mañana');return;}
@@ -156,7 +181,9 @@ function serve(car,d){
   money+=earnings;served++;cars.splice(cars.indexOf(car),1);$('money').textContent=money;
   $('questProgress').style.width=Math.min(100,served/3*100)+'%';$('questCount').textContent=Math.min(served,3)+' / 3';
   toast('+ $'+earnings+' · ¡Buen servicio!');
-  if(served===3){setTimeout(()=>{toast('¡Meta cumplida! Bonus +$100');money+=100;$('money').textContent=money},600)}
+  if(served===3){setTimeout(()=>{toast('Meta cumplida: $100 extra');money+=100;$('money').textContent=money},600)}
+  story.cashGap+=Math.floor(Math.random()*8)+3;
+  if(served===8&&story.clues===0){story.clues=1;story.suspect='Empleado del turno noche';toast('Pista: falta efectivo en el cierre')}
 }
 
 $('startBtn').onclick=()=>{$('startScreen').classList.add('off');started=true;spawnCar();setTimeout(spawnCar,3000);toast('Atiende a los conductores')};
