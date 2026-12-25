@@ -4,6 +4,7 @@ const $ = id => document.getElementById(id);
 
 let W=0,H=0,scale=1,started=false,paused=false;
 let money=0,served=0,day=1,minute=480;
+const upgrades={pump:false,shop:false,lights:false};
 const player={x:500,y:430,w:30,h:38,dir:'down',step:0,anim:0};
 const keys={};
 const stations=[{x:330,y:290},{x:520,y:290},{x:710,y:290}];
@@ -69,7 +70,7 @@ function draw(){
   // pump islands
   stations.forEach((s,i)=>{
     roundRect(s.x-75,s.y+10,150,54,8,'#c7bc90'); roundRect(s.x-62,s.y+18,124,38,5,'#ece2bc');
-    rect(s.x-53,s.y-20,106,44,'#f1ead0'); rect(s.x-48,s.y-14,96,32,'#ef7042');
+    rect(s.x-53,s.y-20,106,44,'#f1ead0'); rect(s.x-48,s.y-14,96,32,upgrades.pump?'#70a489':'#ef7042');
     ctx.fillStyle='#26382f';ctx.font='900 18px DM Mono';ctx.textAlign='center';ctx.fillText(i===0?'RON':i===1?'DIE':'GAS',s.x,s.y+8);
     roundRect(s.x-18,s.y-55,36,38,5,'#ef7042'); rect(s.x-12,s.y-49,24,26,'#26382f');
   });
@@ -150,9 +151,11 @@ function openDialog(car){
   $('dialogAction').onclick=()=>serve(car,d);
 }
 function serve(car,d){
-  d.hidden=true;paused=false;money+=40;served++;cars.splice(cars.indexOf(car),1);$('money').textContent=money;
+  d.hidden=true;paused=false;
+  const earnings=40+(upgrades.pump?10:0)+(upgrades.shop?15:0);
+  money+=earnings;served++;cars.splice(cars.indexOf(car),1);$('money').textContent=money;
   $('questProgress').style.width=Math.min(100,served/3*100)+'%';$('questCount').textContent=Math.min(served,3)+' / 3';
-  toast('+ $40 · ¡Buen servicio!');
+  toast('+ $'+earnings+' · ¡Buen servicio!');
   if(served===3){setTimeout(()=>{toast('¡Meta cumplida! Bonus +$100');money+=100;$('money').textContent=money},600)}
 }
 
@@ -163,4 +166,16 @@ document.querySelectorAll('[data-key]').forEach(b=>{const key=b.dataset.key;cons
 document.querySelectorAll('.slot').forEach(s=>s.onclick=()=>{document.querySelectorAll('.slot').forEach(x=>x.classList.remove('selected'));s.classList.add('selected')});
 addEventListener('keydown',e=>{const k=e.key.length===1?e.key.toLower:e.key;if(k==='e'||k==='E')interact();keys[k]=true;if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' '].includes(e.key))e.preventEvent?.()});
 addEventListener('keyup',e=>{const k=e.key.length===1?e.key.toLower:e.key;keys[k]=false});
-setInterval(()=>{if(started&&!paused&&cars.length<3&&Math.random()<.5)spawnCar()},5000);
+setInterval(()=>{if(started&&!paused&&cars.length<(upgrades.lights?4:3)&&Math.random()<(upgrades.lights?.75:.5))spawnCar()},5000);
+
+$('upgradeFab').onclick=()=>{paused=true;$('upgradePanel').hidden=false};
+$('closeUpgrades').onclick=()=>{$('upgradePanel').hidden=true;paused=false};
+document.querySelectorAll('.upgrade').forEach(btn=>btn.onclick=()=>{
+  const type=btn.dataset.upgrade;
+  const costs={pump:250,shop:500,lights:800};
+  if(upgrades[type]){toast('Mejora ya instalada');return}
+  if(money<costs[type]){toast('Te faltan $'+(costs[type]-money));return}
+  money-=costs[type];upgrades[type]=true;$('money').textContent=money;
+  btn.classList.add('done');btn.querySelector('b').textContent='LISTO';toast('¡Mejora instalada!');
+  if(type==='shop')toast('Kiosco expreso activo');
+});
