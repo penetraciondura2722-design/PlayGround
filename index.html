@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
-  <title>Ruta 84 — Mini Estación</title>
+  <title>Gas & Go — Estación Argentina</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -12,19 +12,28 @@
 
     <section class="hud" aria-label="Estado del juego">
       <div class="brand">
-        <div class="logo"><span>84</span></div>
-        <div><small>ESTACIÓN</small><strong>RUTA 84</strong></div>
+        <div class="logo"><span>& GO</span></div>
+        <div><small>ESTACIÓN</small><strong>GAS & GO</strong></div>
       </div>
       <div class="dayInfo"><strong id="dayName">LUN 1</strong><span id="clock">08:00</span></div>
       <div class="money"><span>$</span><strong id="money">0</strong></div>
     </section>
 
     <aside class="quest" id="quest">
-      <span class="questTag">META DEL DÍA</span>
+      <span class="questTag">META DEL TURNO</span>
       <strong id="questTitle">Atender 3 vehículos</strong>
       <div class="progress"><i id="questProgress"></i></div>
       <small id="questCount">0 / 3</small>
     </aside>
+
+    <button class="upgradeFab" id="upgradeFab" title="Mejorar estación">⚒</button>
+
+    <section class="upgradePanel" id="upgradePanel" hidden>
+      <header><div><small>OBRAS</small><strong>MEJORAS DE LA ESTACIÓN</strong></div><button id="closeUpgrades">×</button></header>
+      <button class="upgrade" data-upgrade="pump"><span class="upgradeIcon">⛽</span><div><strong>Surtidor rápido</strong><small>Ingreso +10 $ por servicio</small></div><b>$ 250</b></button>
+      <button class="upgrade" data-upgrade="shop"><span class="upgradeIcon">🏪</span><div><strong>Kiosco expreso</strong><small>Bonus extra al atender</small></div><b>$ 500</b></button>
+      <button class="upgrade" data-upgrade="lights"><span class="upgradeIcon">💡</span><div><strong>Cartel luminoso</strong><small>Atrae más vehículos</small></div><b>$ 800</b></button>
+    </section>
 
     <section class="inventory" aria-label="Inventario">
       <button class="slot selected" data-slot="0" title="Llave"><span class="item wrench">🔧</span><b>1</b></button>
@@ -58,8 +67,8 @@
       <div class="sun"></div>
       <div class="startCard">
         <span class="eyebrow">BIENVENIDO A</span>
-        <h1>RUTA <em>84</em></h1>
-        <p>Tu propia parada en el desierto</p>
+        <h1>GAS <em>& GO</em></h1>
+        <p>Tu estación en la ruta argentina</p>
         <button id="startBtn"><span>ABRIR ESTACIÓN</span><b>▶</b></button>
         <small>WASD / flechas para mover · E para interactuar</small>
       </div>
