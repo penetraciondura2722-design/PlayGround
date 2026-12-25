@@ -28,6 +28,20 @@
 
     <button class="upgradeFab" id="upgradeFab" title="Mejorar estación">⚒</button>
 
+    <button class="staffFab" id="staffFab" title="Contratar personal">👤</button>
+
+    <section class="staffPanel" id="staffPanel" hidden>
+      <header><div><small>PERSONAL</small><strong>ARMÁ TU EQUIPO</strong></div><button id="closeStaff">×</button></header>
+      <div class="staffSlots">
+        <div><span>⛽</span><small>SURTIDORES</small><button id="pumpWorker">SIN CONTRATAR</button></div>
+        <div><span>🏪</span><small>KIOSCO</small><button id="shopWorker">SIN CONTRATAR</button></div>
+      </div>
+      <h3>CANDIDATOS</h3>
+      <button class="candidate" data-name="Nico" data-role="both" data-speed="Rápido" data-cost="180"><span>👨🏻</span><div><strong>Nico “Rapidito”</strong><small>Experto en surtidores · $180</small></div><b>+</b></button>
+      <button class="candidate" data-name="Lu" data-role="shop" data-speed="Atenta" data-cost="220"><span>👩🏽</span><div><strong>Lu</strong><small>Atención de kiosco · $220</small></div><b>+</b></button>
+      <button class="candidate" data-name="Mati" data-role="both" data-speed="Fuerte" data-cost="300"><span>🧑🏾</span><div><strong>Mati</strong><small>Versátil y eficiente · $300</small></div><b>+</b></button>
+    </section>
+
     <section class="upgradePanel" id="upgradePanel" hidden>
       <header><div><small>OBRAS</small><strong>MEJORAS DE LA ESTACIÓN</strong></div><button id="closeUpgrades">×</button></header>
       <button class="upgrade" data-upgrade="pump"><span class="upgradeIcon">⛽</span><div><strong>Surtidor rápido</strong><small>Ingreso +10 $ por servicio</small></div><b>$ 250</b></button>
